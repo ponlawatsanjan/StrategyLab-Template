@@ -12,7 +12,8 @@ from lab.records import FIELDS
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "templates"
-FORMS = sorted(TEMPLATES.glob("*/*.md"))
+FORMS = sorted((TEMPLATES / "workflow").glob("*.md")) + sorted((TEMPLATES / "validation").glob("*.md"))
+PROMPTS = sorted((TEMPLATES / "roles").glob("*.md"))
 
 
 def text(path):
@@ -20,6 +21,16 @@ def text(path):
 
 
 class DocumentationTests(unittest.TestCase):
+    def test_discovery_guides_and_role_links(self):
+        guide = text(ROOT / "docs/CHAT_SETUP.md")
+        self.assertEqual({p.stem for p in PROMPTS},
+                         {"coordinator", "researcher", "checker", "implementer"})
+        for prompt in PROMPTS:
+            self.assertIn(prompt.relative_to(ROOT).as_posix(), guide)
+        loop = text(ROOT / "docs/LOOP.md")
+        for action in ("start", "status", "claim", "submit", "run", "recover"):
+            self.assertIn(f"lab loop {action}", loop)
+
     def test_blank_run_record(self):
         record = json.loads(text(TEMPLATES / "workflow" / "record.json"))
         self.assertEqual(set(record), FIELDS)
@@ -38,7 +49,7 @@ class DocumentationTests(unittest.TestCase):
     def test_local_links(self):
         pages = [ROOT / f for f in ("README.md", "START_HERE.md", "AGENTS.md")]
         pages.extend((ROOT / "docs").rglob("*.md"))
-        for page in pages + FORMS:
+        for page in pages + FORMS + PROMPTS:
             for href in re.findall(r"\]\(([^)\s]+)\)", text(page)):
                 with self.subTest(page=page.name, link=href):
                     url = urlsplit(href)

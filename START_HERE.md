@@ -19,7 +19,9 @@ python -m lab init my_study
 
 Choose an internal ID of 1–56 characters. Start with an ASCII letter, then use letters, digits, underscores or hyphens. Avoid reserved device names. This ID is separate from the symbols you study. Initialization refuses to overwrite `study/`.
 
-Open **`study/design/experiment.json`**. Start with the question you want to answer. Then describe the hypothesis and what would disprove it in `study/design/strategy.json`. Keep the originals in `templates/` blank.
+**Still looking for a strategy?** Follow the [discovery loop](docs/LOOP.md) and [four-role chat setup](docs/CHAT_SETUP.md). You can search before filling in the eight design files. Try `python -B -m tests.demo_loop` to see two simulated candidates in a disposable workspace. If the search produces a finalist, return here to define and freeze it for a separate evaluation.
+
+**Already have a strategy?** Open **`study/design/experiment.json`**. Start with the question you want to answer. Then describe the hypothesis and what would disprove it in `study/design/strategy.json`. Keep the originals in `templates/` blank.
 
 ## 3. Fill in your design
 

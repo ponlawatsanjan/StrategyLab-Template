@@ -2,6 +2,8 @@
 
 Start with a question and an observation that would change your mind. A study can finish with no baseline selected.
 
+For a search across possible strategies, use the [development loop](LOOP.md) and [role prompts](CHAT_SETUP.md). Its history is part of your selection record. Report the search budget, rejected proposals, retried calculations, stopping rule and prior data exposure when evaluating the finalist.
+
 ## Where to keep the records
 
 Follow [the quickstart](../START_HERE.md) to initialize your study. Keep the blank forms in `templates/` unchanged. Copy the forms you need to your local study and replace each placeholder in the suggested paths with a unique ID.

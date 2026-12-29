@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from . import __version__
+from . import loop
 from .files import check_stop, read_json
 from .workspace import Workspace
 
@@ -22,6 +23,9 @@ def report(workspace, full=False, ready=False):
         print("Study:", state["study_id"])
         print("Frozen revisions:", ", ".join(keys) or "none")
         print("Run records:", len(state["runs"]))
+        queue = loop.Loop(workspace).status()
+        if queue["status"] != "NOT_STARTED":
+            print("Discovery:", queue["status"], "| Details: python -m lab loop status")
         if phase == "FROZEN":
             print("Design matches a verified snapshot. Review evidence separately.")
         elif phase == "READY":
@@ -42,6 +46,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
+    loop.add_commands(commands)
     commands.add_parser("status", help="Show study progress")
     new = commands.add_parser("init", help="Create a blank, local study")
     new.add_argument("study_id")
@@ -54,7 +59,9 @@ def main():
     record.add_argument("metadata", type=Path)
     args = parser.parse_args()
     workspace = Workspace()
-    if args.command == "init":
+    if args.command == "loop":
+        loop.dispatch(workspace, args)
+    elif args.command == "init":
         workspace.initialize(args.study_id)
         report(workspace)
     elif args.command == "check":
