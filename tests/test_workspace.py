@@ -1,6 +1,7 @@
 """Exercise the same on-disk operations used by the offline CLI."""
 
 from contextlib import contextmanager
+from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -21,6 +22,15 @@ def prepared(factory=portfolio):
 
 
 class WorkspaceTests(unittest.TestCase):
+    def test_normalize_checkout_before_checking_descendants(self):
+        with TemporaryDirectory() as root:
+            nested = Path(root) / "nested"
+            nested.mkdir()
+            workspace = Workspace(nested / "..")
+            self.assertEqual(workspace.study.parent, Path(root).resolve())
+            workspace.initialize("draft")
+            self.assertEqual(workspace.inspect()[0], "DRAFT")
+
     def test_clean_study_and_no_overwrite(self):
         with TemporaryDirectory() as root:
             study = Workspace(root)

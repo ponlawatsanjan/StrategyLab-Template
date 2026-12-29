@@ -53,7 +53,9 @@ def _require_digest(value):
 
 class Workspace:
     def __init__(self, root=ROOT):
-        self.study = Path(root) / "study"
+        # Resolve the trusted root once, including shortened Windows temp paths.
+        # Keep all study-relative paths unresolved until local() checks them.
+        self.study = Path(root).resolve() / "study"
         self.state_file = self.study / "STATE.json"
         self.snapshots = self.study / "snapshots"
         self.index = self.study / "runs" / "index"
