@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "calendar": null,
+  "timezone": null,
+  "observation": null,
+  "availability": null,
+  "decision_cutoff": null,
+  "effective_time": null,
+  "tie_break": null,
+  "gaps": null,
+  "extensions": {}
+}

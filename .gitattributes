@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+# Preserve bytes when deliberately tracking a study snapshot in a private project.
+study/snapshots/** -text

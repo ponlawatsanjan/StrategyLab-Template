@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Offline research study design v1",
+  "description": "Draft structure for the eight JSON files grouped by filename stem. lab.contracts applies cross-file checks and separate freeze requirements.",
+  "$defs": {
+    "text": {
+      "type": ["string", "null"],
+      "pattern": "\\S"
+    },
+    "list": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["symbol", "product", "unit", "currency", "precision"],
+      "properties": {
+        "symbol": {"$ref": "#/$defs/text"},
+        "product": {"$ref": "#/$defs/text"},
+        "unit": {"$ref": "#/$defs/text"},
+        "currency": {"$ref": "#/$defs/text"},
+        "precision": {"$ref": "#/$defs/text"},
+        "multiplier": {
+          "type": ["string", "null"],
+          "pattern": "^(?=[0-9.]*[1-9])[0-9]+(?:\\.[0-9]+)?$"
+        },
+        "expiry": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "settlement": {"$ref": "#/$defs/text"},
+        "extensions": {"type": "object"}
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["identity", "asset", "venue", "clock", "strategy", "ledger", "experiment", "acceptance"],
+  "properties": {
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "study_id", "revision", "predecessor", "authority", "extensions"],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "study_id": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,55}$"
+        },
+        "revision": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "predecessor": {"$ref": "#/$defs/text"},
+        "authority": {"const": "NONE"},
+        "extensions": {"type": "object"}
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "instruments", "extensions"],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "instruments": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/instrument"}
+        },
+        "extensions": {"type": "object"}
+      }
+    },
+    "venue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "market", "constraints", "costs", "source", "inapplicable_reason", "extensions"],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "market": {"$ref": "#/$defs/text"},
+        "constraints": {"$ref": "#/$defs/text"},
+        "costs": {"$ref": "#/$defs/text"},
+        "source": {"$ref": "#/$defs/text"},
+        "inapplicable_reason": {"$ref": "#/$defs/text"},
+        "extensions": {"type": "object"}
+      }
+    },
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "calendar", "timezone", "observation", "availability", "decision_cutoff", "effective_time", "tie_break", "gaps", "extensions"],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "calendar": {"$ref": "#/$defs/text"},
+        "timezone": {"$ref": "#/$defs/text"},
+        "observation": {"$ref": "#/$defs/text"},
+        "availability": {"$ref": "#/$defs/text"},
+        "decision_cutoff": {"$ref": "#/$defs/text"},
+        "effective_time": {"$ref": "#/$defs/text"},
+        "tie_break": {"$ref": "#/$defs/text"},
+        "gaps": {"$ref": "#/$defs/text"},
+        "extensions": {"type": "object"}
+      }
+    },
+    "strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "hypothesis", "falsifier", "inputs", "state", "parameters", "output", "extensions"],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "hypothesis": {"$ref": "#/$defs/text"},
+        "falsifier": {"$ref": "#/$defs/text"},
+        "inputs": {"$ref": "#/$defs/list"},
+        "state": {"$ref": "#/$defs/text"},
+        "parameters": {"type": ["object", "null"]},
+        "output": {
+          "enum": [null, "targets", "proposals", "signals"]
+        },
+        "extensions": {"type": "object"}
+      }
+    },
+    "ledger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "opening_resources", "precision", "valuation", "fees", "exposure", "reservations", "settlement", "restart", "inapplicable_reason", "extensions"],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "opening_resources": {"$ref": "#/$defs/text"},
+        "precision": {"$ref": "#/$defs/text"},
+        "valuation": {"$ref": "#/$defs/text"},
+        "fees": {"$ref": "#/$defs/text"},
+        "exposure": {"$ref": "#/$defs/text"},
+        "reservations": {"$ref": "#/$defs/text"},
+        "settlement": {"$ref": "#/$defs/text"},
+        "restart": {"$ref": "#/$defs/text"},
+        "inapplicable_reason": {"$ref": "#/$defs/text"},
+        "extensions": {"type": "object"}
+      }
+    },
+    "experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "question", "datasets", "prior_exposure", "candidates", "benchmarks", "windows", "metrics", "sensitivity", "selection", "extensions"],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "question": {"$ref": "#/$defs/text"},
+        "datasets": {"$ref": "#/$defs/list"},
+        "prior_exposure": {"$ref": "#/$defs/text"},
+        "candidates": {"$ref": "#/$defs/list"},
+        "benchmarks": {"$ref": "#/$defs/list"},
+        "windows": {"$ref": "#/$defs/text"},
+        "metrics": {"$ref": "#/$defs/list"},
+        "sensitivity": {"$ref": "#/$defs/text"},
+        "selection": {"$ref": "#/$defs/text"},
+        "extensions": {"type": "object"}
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "tests", "tolerances", "failure_criteria", "independent_checks", "scope", "exceptions", "extensions"],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "tests": {"$ref": "#/$defs/list"},
+        "tolerances": {"$ref": "#/$defs/text"},
+        "failure_criteria": {"$ref": "#/$defs/text"},
+        "independent_checks": {"$ref": "#/$defs/text"},
+        "scope": {"$ref": "#/$defs/text"},
+        "exceptions": {"$ref": "#/$defs/list"},
+        "extensions": {"type": "object"}
+      }
+    }
+  }
+}

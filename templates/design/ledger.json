@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "opening_resources": null,
+  "precision": null,
+  "valuation": null,
+  "fees": null,
+  "exposure": null,
+  "reservations": null,
+  "settlement": null,
+  "restart": null,
+  "inapplicable_reason": null,
+  "extensions": {}
+}
