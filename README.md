@@ -46,9 +46,18 @@ python -B -m tests.demo_loop
 python -B -m tests.test_scorecard
 ```
 
-- **Review + Dot + two developers** · Use [four ready-to-paste prompts](docs/REVIEW_DOT.md). Review decides what to test. Dot checks every five minutes for released work and completed results. One developer implements, the other verifies. Set up the schedule separately.
-- **Coordinator + three workers** · Use the [standard chat workflow](docs/CHAT_SETUP.md) when the coordinator can delegate directly.
-- **Program workflow** · Supply a [trusted local Python worker](docs/LOOP.md#option-b--local-automatic-loop) to run the same queue continuously or one step at a time. Each task has a unique ID and deadline. Review vetoes, exhausted retries and a STOP marker prevent further progress.
+## Run the five-minute relay
+
+Follow the [setup guide and rehearsal](docs/REVIEW_DOT.md). Use four conversations in one private project.
+
+| Chat | Responsibility |
+| --- | --- |
+| [Review](templates/roles/review.md) | Propose a candidate, claim one stage, release work and verify each result. |
+| [Developer 1](templates/roles/developer-1.md) | Implement the candidate and evaluate it on approved development inputs. |
+| [Developer 2](templates/roles/developer-2.md) | Record expectations first, then check the implementation and independently recompute the score. |
+| [Dot](templates/roles/dot.md) | Every five minutes, deliver new orders to idle developers and return completed work to Review. |
+
+Only Dot needs a timer. Enable it privately after confirming access and testing delivery. Review advances the queue as results arrive. A busy developer keeps working across checks. A valid result below target leads to a new proposal while budget remains. A stop marker pauses work.
 
 The controller records each attempt. A qualifying score is a development result. Reserve independent data for the [validation workflow](docs/METHODS.md).
 

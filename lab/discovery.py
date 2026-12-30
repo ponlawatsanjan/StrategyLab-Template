@@ -10,6 +10,7 @@ ROLES = {
     "propose": "researcher", "expect": "checker", "implement": "implementer",
     "check": "checker", "evaluate": "implementer", "review": "checker",
 }
+CONVERSATIONS = {"researcher": "Review", "implementer": "Developer 1", "checker": "Developer 2"}
 # Only these stage outputs are included in the next worker's request.
 VISIBLE = {
     "propose": (),
@@ -92,8 +93,9 @@ def summary(book, now, stopped=False):
         elif now >= instant(book["plan"]["deadline_utc"]):
             status = "EXPIRED"
     stage = book["stage"]
+    role = ROLES.get(stage)
     return {
-        "status": status, "stage": stage, "role": ROLES.get(stage),
+        "status": status, "stage": stage, "role": role, "conversation": CONVERSATIONS.get(role),
         "candidate": book["candidate"], "attempt": book["attempt"],
         "task_id": active["task_id"] if active else None,
         "due_utc": active["due_utc"] if active else None,
@@ -127,6 +129,7 @@ def request(book):
     if book["feedback"] and stage in ("implement", "expect", "propose"):
         inputs["feedback"] = book["feedback"]
     return {**active, "study_id": book["study_id"], "plan": book["plan"], "sources": sources,
+            "conversation": CONVERSATIONS[active["role"]],
             "output_dir": "study/work/discovery/" + active["task_id"],
             "plan_sha256": book["plan_sha256"], "inputs": inputs}
 

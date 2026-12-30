@@ -11,7 +11,7 @@ python -B -m unittest discover -v
 
 A clean copy reports **UNCONFIGURED**. Tests use temporary directories and need no account, network, market data or third-party packages.
 
-Before a real search, choose [which robustness tests to run](docs/ROBUSTNESS.md). Try `python -B -m tests.test_scorecard` to see why a higher-return candidate can fail. If you use Review, Dot and two developer chats, follow the [five-minute relay setup](docs/REVIEW_DOT.md) for the prompts, delivery log and stopping rules.
+Before a real search, choose [which robustness tests to run](docs/ROBUSTNESS.md). Try `python -B -m tests.test_scorecard` to see why a higher-return candidate can fail. For Review, Dot and two developer chats, follow the [five-minute relay setup](docs/REVIEW_DOT.md) for the prompts, delivery log and stopping rules.
 
 ## 2. Give it a name
 
@@ -21,7 +21,7 @@ python -m lab init my_study
 
 Choose an internal ID of 1–56 characters. Start with an ASCII letter, then use letters, digits, underscores or hyphens. Avoid reserved device names. This ID is separate from the symbols you study. Initialization refuses to overwrite `study/`.
 
-**Still looking for a strategy?** Follow the [discovery loop](docs/LOOP.md) and [four-role chat setup](docs/CHAT_SETUP.md). You can search before filling in the eight design files. Try `python -B -m tests.demo_loop` to see two simulated candidates in a disposable workspace. If the search produces a finalist, return here to define and freeze it for a separate evaluation.
+**Still looking for a strategy?** Follow the [discovery loop](docs/LOOP.md) and [five-minute relay](docs/REVIEW_DOT.md). You can search before filling in the eight design files. Try `python -B -m tests.demo_loop` to see two simulated candidates in a disposable workspace. If the search produces a finalist, return here to define and freeze it for a separate evaluation.
 
 **Already have a strategy?** Open **`study/design/experiment.json`**. Start with the question you want to answer. Then describe the hypothesis and what would disprove it in `study/design/strategy.json`. Keep the originals in `templates/` blank.
 

@@ -22,14 +22,23 @@ def text(path):
 
 class DocumentationTests(unittest.TestCase):
     def test_discovery_guides_and_role_links(self):
-        guide = text(ROOT / "docs/CHAT_SETUP.md")
+        guide = text(ROOT / "docs/REVIEW_DOT.md")
         self.assertEqual({p.stem for p in PROMPTS},
-                         {"coordinator", "researcher", "checker", "implementer"})
+                         {"review", "dot", "developer-1", "developer-2"})
         for prompt in PROMPTS:
             self.assertIn(prompt.relative_to(ROOT).as_posix(), guide)
         loop = text(ROOT / "docs/LOOP.md")
         for action in ("start", "status", "claim", "submit", "run", "recover"):
             self.assertIn(f"lab loop {action}", loop)
+
+    def test_one_chat_workflow(self):
+        for page in ("README.md", "START_HERE.md", "AGENTS.md", "docs/CHAT_SETUP.md",
+                     "docs/LOOP.md", "docs/METHODS.md"):
+            with self.subTest(page=page):
+                contents = text(ROOT / page)
+                self.assertIn("REVIEW_DOT.md", contents)
+                self.assertNotRegex(contents, r"(?i)\b(?:15|fifteen)[ -]minutes?\b")
+        self.assertIn("every five minutes", text(TEMPLATES / "roles/dot.md"))
 
     def test_blank_run_record(self):
         record = json.loads(text(TEMPLATES / "workflow" / "record.json"))

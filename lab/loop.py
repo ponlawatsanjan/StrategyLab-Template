@@ -57,7 +57,8 @@ class Loop:
 
     def status(self):
         if not os.path.lexists(self.directory):
-            return {"status": "NOT_STARTED", "stage": None, "candidate": None, "task_id": None}
+            return {"status": "NOT_STARTED", "stage": None, "role": None,
+                    "conversation": None, "candidate": None, "task_id": None}
         return flow.summary(self._load(), flow.utc_now(), self.stopped())
 
     def packet(self):

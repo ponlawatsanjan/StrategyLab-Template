@@ -28,7 +28,7 @@ def main():
             pending = queue.status()
             result = queue.run(worker, steps=1)
             print(f"Candidate {pending['candidate']} | {pending['stage']:<10} | "
-                  f"{pending['role']:<11} | {result['status']}")
+                  f"{pending['conversation']:<11} | {result['status']}")
             if result["candidate"] != pending["candidate"]:
                 print("  Below threshold. Keep the result and request a different proposal.")
         final = queue.status()

@@ -112,6 +112,20 @@ class DiscoveryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             take(book)
 
+    def test_conversation_routing_through_selection(self):
+        book = start()
+        for stage, conversation in (
+            ("propose", "Review"), ("expect", "Developer 2"),
+            ("implement", "Developer 1"), ("check", "Developer 2"),
+            ("evaluate", "Developer 1"), ("review", "Developer 2"),
+        ):
+            with self.subTest(stage=stage):
+                for packet in (summary(book, NOW), advance(book)):
+                    self.assertEqual((packet["stage"], packet["conversation"]), (stage, conversation))
+        final = summary(book, NOW)
+        self.assertEqual(final["status"], "FINALIST")
+        self.assertIsNone(final["conversation"])
+
     def test_deadline_clamps_claim_and_blocks_late_recovery(self):
         book = start()
         task = take(book, DEADLINE - timedelta(seconds=2))

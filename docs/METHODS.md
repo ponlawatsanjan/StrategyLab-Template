@@ -2,7 +2,7 @@
 
 Start with a question and an observation that would change your mind. A study can finish with no baseline selected.
 
-For a search across possible strategies, use the [development loop](LOOP.md) and [role prompts](CHAT_SETUP.md). Its history is part of your selection record. Report the search budget, rejected proposals, retried calculations, stopping rule and prior data exposure when evaluating the finalist.
+For a search across possible strategies, use the [development loop](LOOP.md) and [four chat prompts](REVIEW_DOT.md). Its history is part of your selection record. Report the search budget, rejected proposals, retried calculations, stopping rule and prior data exposure when evaluating the finalist.
 
 ## Where to keep the records
 
@@ -27,7 +27,7 @@ These Markdown records are for people. For optional consistency checks on struct
 
 ## 1. Define the claim
 
-Use the [robustness guide](ROBUSTNESS.md) to choose applicable tests. For a scheduled team workflow see [Review and Dot](REVIEW_DOT.md).
+Use the [robustness guide](ROBUSTNESS.md) to choose applicable tests.
 
 Choose an instrument or universe, a decision rule and a benchmark. Record failure criteria, a meaningful effect size and the tests that would support a conclusion. Log what each researcher already knows about the evaluation data, including exposure through summaries.
 

@@ -1,6 +1,6 @@
 # Run a five-minute research relay
 
-Use **four conversations** when you want one person or chat to own research decisions and a separate Dot to keep work moving. One coordinator can manage the same workflow without Dot using the [standard chat setup](CHAT_SETUP.md).
+Use **four conversations** for one private study. Review decides what to test. Dot checks for work every five minutes and carries results back to Review. The two developers have separate responsibilities.
 
 | Conversation | Owns | Must leave to the other roles |
 | --- | --- | --- |
@@ -13,11 +13,13 @@ Five minutes is the **check interval**. A calculation can span many checks. A bu
 
 ## 1. Connect a private project
 
+**Continuing an existing study?** [Check pending assignments and pause any previous timer](CHAT_SETUP.md#continuing-an-existing-study) before switching. Skip initialization and keep the current plan.
+
 1. Make a private copy of the template. Run `python -m lab init my_study` once. Use the same local project folder throughout. The ignored `study/` directory will be absent from a fresh checkout or worktree.
 2. Create three clearly named Codex chats in that project for Review, Developer 1 and Developer 2. Use your Dot conversation as the fourth. Give Dot the exact private chat references and project location. Keep those references out of Git. Explicitly authorize the three destinations and the scope of messages it may send.
 3. Follow [Dot's computer connection guide](https://learn.chatgpt.com/docs/dots/computers-and-apps). Keep the computer online and the desktop app open. Verify that Dot can reach these **existing** chats and see the private release folder. If your environment lacks that access, relay orders manually. Do not guess the recipient or silently create a replacement chat.
 4. Agree on the [robustness rules](ROBUSTNESS.md) and prepare the [search plan](LOOP.md). Use a deadline and a retry budget. Allow time for delivery, computation, review and the next check. Keep final evaluation data inaccessible to both developers during discovery.
-5. In a disposable study, have Review release a synthetic task. Ask Dot to deliver it once. Check that a second poll leaves the original assignment running, a completed task reaches Review, and a STOP marker prevents new work. Only then enable recurring checks in the real project.
+5. Rehearse with the prompts below in a disposable study. Authorize manual checks by Dot for this rehearsal. Have Review release a synthetic task. Confirm that Dot delivers it once, a second check leaves the original assignment running, a completed task reaches Review, and a STOP marker prevents new work. Only then enable recurring checks in the real project.
 
 **What keeps the loop moving?** Review starts the queue once, completes the proposal and releases the first expectation task. Dot's recurring check wakes the assigned developer. When the developer finishes, Dot returns the result to Review and asks it to process the next step. The developer chats need no timers. If Review cannot be reached, Dot records the pending return and alerts the owner. Checking an empty inbox alone will never create the first order.
 
@@ -35,31 +37,14 @@ Claim only at `READY`. At `CLAIMED`, use `task` to retrieve the existing packet.
 
 ## 2. Give each conversation its instructions
 
-Replace bracketed terms **privately**. These prompts describe responsibilities. Saving them to a repository does not start a schedule or grant access.
+Open each prompt, copy the quoted text into the matching conversation and fill in the brackets privately. Set up Dot last. For the rehearsal, replace Dot's scheduling request with “Check only when I ask during this rehearsal. Leave scheduling off.” The template does not create chats, send messages or schedule checks.
 
-### Review
+1. [Review prompt](../templates/roles/review.md) · Approve the plan with the owner, propose the first candidate and release the first order.
+2. [Developer 1 prompt](../templates/roles/developer-1.md) · Wait for implementation and evaluation orders.
+3. [Developer 2 prompt](../templates/roles/developer-2.md) · Wait for expectation, check and review orders.
+4. [Dot prompt](../templates/roles/dot.md) · Supply the three exact chat references, authorized project, start time, end time and time zone.
 
-> You own the research decisions for [study]. Follow AGENTS.md, docs/LOOP.md and docs/ROBUSTNESS.md. Verify the objective, allowed development inputs, controls, budget and stopping rules. Start the approved plan once. You alone claim and submit CLI tasks. For each READY stage, claim once. At propose, derive a distinct falsifiable idea using the researcher prompt and register it. For delegated stages, release the current task to the correct developer using the release form. Send only role-appropriate inputs. If a claim already exists, recover its packet with python -m lab loop task. Never claim it again.
->
-> When Dot returns a result, verify task ID, input versions, evidence, calculations and independence. Submit only the exact result fields allowed for the current stage. Reject stale output. Log the outcome, update the trial record and immediately release the next eligible order. Keep a failed calculation separate from a valid weak result. Stop at a terminal state, STOP, a missing permission or an unresolved blocker. Never access the reserved final period, trade or publish private results.
-
-### Developer 1
-
-> Work only on a current Review release addressed to Developer 1 in [study]. Acknowledge the order ID once and use its assigned output directory. Follow the [implementer prompt](../templates/roles/implementer.md). For implement, test on synthetic inputs only. For evaluate, run the fixed candidate on the permitted development inputs and calculate the preregistered scorecard. Save code and input versions, commands, raw metrics, costs, failures and evidence paths. Return the order ID, status and result to Dot. Do not issue queue commands, inspect hidden expectations or alter the selection rule.
-
-### Developer 2
-
-> Work only on a current Review release addressed to Developer 2 in [study]. Acknowledge its ID and follow the [checker prompt](../templates/roles/checker.md). At expect, save your own expected events, negative controls, tolerances and digest before implementation. At check, compare synthetic events and reconcile differences. At review, independently recompute the required statistics and score, disclose shared inputs and return PASS, RETRY or BLOCK with reasons. A correctly measured weak candidate can pass calculation review. Do not tune it or claim new work.
-
-### Dot
-
-> I authorize you to relay research messages only among [exact Review chat], [exact Developer 1 chat] and [exact Developer 2 chat] for [private project]. Check every five minutes from [start and time zone] until [end and time zone]. Confirm the schedule, next check and accessible recipients. If the cadence or required access is unavailable, report that before dispatching.
->
-> At each check, inspect STOP at the project root and under study/, Review's pause instructions, the deadline and the latest release and delivery records. Inspect each developer independently. Leave active work uninterrupted. For an idle developer, send only an unexpired RELEASED order explicitly addressed to that chat. Confirm it has no earlier delivery or active task. Record the order ID and delivery intent before sending, send the exact approved instructions once, then record the receipt. If the send or acknowledgment is uncertain, reconcile the original chat and report the uncertainty. Do not resend automatically.
->
-> Return each new completion or blocker once to the original Review chat with its order ID, times, output paths and limitations. Ask Review to process the result and release the next eligible work. Never wait for the other developer unless the order requires it. Do not invent orders, submit CLI results, change the plan, read reserved validation inputs, trade or publish. If nothing changed, stay quiet. On STOP or pause, suspend new dispatches and report outstanding work. On a terminal result or deadline, stop dispatching, report the final state and pause the schedule if supported. Otherwise ask the owner to pause it.
-
-[Dot supports scheduled check-ins](https://learn.chatgpt.com/docs/dots/getting-started). Verify the accepted cadence and the first two actual checks. If five-minute scheduling is unavailable in Dot, an [in-chat scheduled task](https://learn.chatgpt.com/docs/automations#schedule-a-task-inside-a-chat) can remind the authorized coordinator to check the same records where supported. Keep only **one** delivery owner. A reminder alone cannot grant cross-chat access.
+Use [Dot's scheduled check-ins](https://learn.chatgpt.com/docs/dots/getting-started) for **one timer**. Confirm the accepted interval and observe the first two checks. If five-minute checks or cross-chat access are unavailable, keep automatic delivery off and relay approved orders manually.
 
 ## 3. Keep the order and delivery records separate
 
@@ -74,14 +59,14 @@ The directories below are private conventions for the chats. Create them as need
 
 | CLI stage | Official result supplied by | Next step |
 | --- | --- | --- |
-| `propose` | Review using the [researcher prompt](../templates/roles/researcher.md) | Freeze the mechanism and proposed parameters for this attempt. |
+| `propose` | Review | Freeze the mechanism and proposed parameters for this attempt. |
 | `expect` | Developer 2 | Save independent expected results first. |
 | `implement` | Developer 1 | Produce synthetic results. Developer 2 can audit input quality in a separate folder. |
 | `check` | Developer 2 | Compare expected and actual behavior before development evaluation. |
 | `evaluate` | Developer 1 | Compute the registered score and evidence. Developer 2 can prepare an independent calculation from permitted inputs. |
 | `review` | Developer 2 | Recompute, report disagreements and return a verdict. Review submits it and reads the queue decision. |
 
-The CLI allows **one active claim**. Parallel support work needs a separate written order with its own ID and output folder. Link it to the parent task, name its dependency and mark it as support only. It never gets a second CLI claim. For two wholly independent research searches, use separate private studies with separate budgets. Track related trials together for selection-bias analysis.
+The CLI names the assigned chat in `conversation`. Dot has no queue stage. The CLI allows **one active claim**. Parallel support work needs a separate written order with its own ID and output folder. Link it to the parent task, name its dependency and mark it as support only. It never gets a second CLI claim. For two wholly independent research searches, use separate private studies with separate budgets. Track related trials together for selection-bias analysis.
 
 ### Example timeline
 
