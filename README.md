@@ -6,6 +6,8 @@ Start a trading research project with **your own instruments, strategy and evide
 
 ## Start empty
 
+The template has one release, **`latest`**. Record the exact commit or archive checksum in your private study log so you can reproduce your starting point after the next update.
+
 Choose **Use this template → Create a new repository** on GitHub. Clone your copy, then run these commands from its root with Python 3.11 or newer.
 
 ```sh

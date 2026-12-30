@@ -36,6 +36,7 @@ class CommandTests(unittest.TestCase):
         return message
 
     def test_blank_and_partial_study(self):
+        self.assertEqual(self.cli("--version").strip(), "latest")
         self.assertIn("UNCONFIGURED", self.cli("status"))
         self.assertIn("Structure valid", self.cli("check"))
         self.assertIn("asset.json.instruments", self.cli("check", "--ready", blocked=True))
