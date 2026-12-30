@@ -1,5 +1,7 @@
 # Running discovery with four roles
 
+**Using Review, Dot and two developer chats?** Follow the [five-minute relay guide](REVIEW_DOT.md) instead of scheduling the coordinator below. Review combines research and decision-making. Dot handles delivery. Keep one schedule per queue.
+
 **Recommended setup** — Keep one persistent coordinator chat and delegate three worker roles. You can ask Codex to use [subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), or open four named chats yourself. In either setup the owner works through the coordinator. Only the coordinator advances the queue.
 
 | Role and reusable prompt | Stages | Deliverable |

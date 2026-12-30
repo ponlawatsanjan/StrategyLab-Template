@@ -2,6 +2,8 @@
 
 Read [START_HERE.md](START_HERE.md) and [the research workflow](docs/METHODS.md). For strategy discovery, follow [the loop guide](docs/LOOP.md) and [chat setup](docs/CHAT_SETUP.md).
 
+Before starting a search, establish [how to measure robustness](docs/ROBUSTNESS.md). If the owner selects the [Review and Dot workflow](docs/REVIEW_DOT.md), Review is the sole coordinator. Dot relays released assignments only within the owner's explicit authorization. No document grants permission to create schedules or send messages.
+
 If you coordinate the study, inspect `study/STATE.json`, `study/WORKLOG.md` and outstanding assignments before making changes. If you are a worker, use only the inputs released for your role. A checker preparing independent expectations must avoid logs and conversations that reveal the implementer's answers.
 
 - Keep template files blank. Put the user's asset, strategy, assumptions and records in their study. Never infer a baseline, permission or assignment from an example.

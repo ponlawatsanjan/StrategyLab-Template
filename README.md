@@ -2,7 +2,7 @@
 
 Start a trading research project with **your own instruments, strategy and evidence standards**. Describe a study, test its assumptions, freeze a design before evaluation and leave a record another researcher can check.
 
-**[Start a study](START_HERE.md)** · [Discovery loop](docs/LOOP.md) · [Chat setup](docs/CHAT_SETUP.md) · [Design reference](docs/DESIGN.md) · [Review checklist](templates/validation/coverage.md)
+**[Start a study](START_HERE.md)** · [Robustness tests](docs/ROBUSTNESS.md) · [Five-minute Dot relay](docs/REVIEW_DOT.md) · [Discovery loop](docs/LOOP.md) · [Design reference](docs/DESIGN.md)
 
 ## Start empty
 
@@ -22,6 +22,8 @@ The core runs offline using the Python standard library. There is no exchange cl
 
 Already have a strategy? Continue to the [design guide](docs/DESIGN.md). If the strategy is still an open question, use the [discovery loop](docs/LOOP.md). You choose the universe, development inputs, benchmark, score, threshold and budget.
 
+**Choose what counts as robust before starting.** The [testing guide](docs/ROBUSTNESS.md) explains which measurements fit different studies, how to check uncertainty and selection bias, and how multiple requirements can determine one score. The [blank scorecard](templates/validation/scorecard.md) records the rules. Your evaluator supplies the measurements.
+
 ```mermaid
 flowchart TD
     A[Propose a candidate] --> B[Record expected outcomes]
@@ -37,13 +39,15 @@ flowchart TD
     G -->|No, budget spent| I[Stop without a selection]
 ```
 
-Try the twelve-task rehearsal in a temporary folder. It uses manufactured values and leaves your own study untouched.
+Try the discovery loop and a two-rule scorecard in temporary folders. Both use manufactured values and leave your study untouched.
 
 ```sh
 python -B -m tests.demo_loop
+python -B -m tests.test_scorecard
 ```
 
-- **Chat workflow** · Use [one coordinator and three worker roles](docs/CHAT_SETUP.md). The researcher proposes ideas, the implementer tests them and the checker challenges the results. The guide includes four ready-to-use prompts and an optional recurring check-in.
+- **Review + Dot + two developers** · Use [four ready-to-paste prompts](docs/REVIEW_DOT.md). Review decides what to test. Dot checks every five minutes for released work and completed results. One developer implements, the other verifies. Set up the schedule separately.
+- **Coordinator + three workers** · Use the [standard chat workflow](docs/CHAT_SETUP.md) when the coordinator can delegate directly.
 - **Program workflow** · Supply a [trusted local Python worker](docs/LOOP.md#option-b--local-automatic-loop) to run the same queue continuously or one step at a time. Each task has a unique ID and deadline. Review vetoes, exhausted retries and a STOP marker prevent further progress.
 
 The controller records each attempt. A qualifying score is a development result. Reserve independent data for the [validation workflow](docs/METHODS.md).
@@ -69,6 +73,7 @@ A signal study can stop at evaluating predictions. A portfolio study also needs 
 | Specify a study | [Eight blank files](templates/design/) and the [field guide](docs/DESIGN.md) |
 | Implement a decision rule | [Python interfaces](lab/interfaces.py) and [synthetic tests](tests/test_interfaces.py) |
 | Record trials and data exposure | [Forms](templates/workflow/) and [optional run metadata](docs/RECORDS.md) |
+| Decide what evidence is missing | [14 research questions](templates/validation/coverage.md) and [statistical methods](docs/ROBUSTNESS.md) |
 | Work alone or with independent reviewers | [Methods](docs/METHODS.md) and [handoff](templates/workflow/handoff.md) |
 | Give an assistant the project context | [Instructions for contributors and agents](AGENTS.md) |
 

@@ -11,6 +11,9 @@ Follow [the quickstart](../START_HERE.md) to initialize your study. Keep the bla
 | Record | Suggested destination |
 | --- | --- |
 | [Task assignment](../templates/workflow/task.md) | `study/tasks/<task>.md` |
+| [Review release](../templates/workflow/release.md) | `study/tasks/releases/<order>.md` |
+| [Dot delivery receipt](../templates/workflow/delivery.md) | `study/work/relay/<order>.md` |
+| [Robustness scorecard](../templates/validation/scorecard.md) | `study/reviews/<candidate>-scorecard.md` |
 | [Trial registry](../templates/workflow/trials.md) | `study/runs/trials.md` |
 | [Data exposure](../templates/validation/exposure.md) | `study/reviews/exposure.md` |
 | [Run record](../templates/workflow/run.md) | `study/runs/<run>/record.md` |
@@ -23,6 +26,8 @@ Follow [the quickstart](../START_HERE.md) to initialize your study. Keep the bla
 These Markdown records are for people. For optional consistency checks on structured records, see [JSON records](RECORDS.md). Reviewers assess the evidence and decide which claims it supports.
 
 ## 1. Define the claim
+
+Use the [robustness guide](ROBUSTNESS.md) to choose applicable tests. For a scheduled team workflow see [Review and Dot](REVIEW_DOT.md).
 
 Choose an instrument or universe, a decision rule and a benchmark. Record failure criteria, a meaningful effect size and the tests that would support a conclusion. Log what each researcher already knows about the evaluation data, including exposure through summaries.
 

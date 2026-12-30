@@ -11,6 +11,8 @@ python -B -m unittest discover -v
 
 A clean copy reports **UNCONFIGURED**. Tests use temporary directories and need no account, network, market data or third-party packages.
 
+Before a real search, choose [which robustness tests to run](docs/ROBUSTNESS.md). Try `python -B -m tests.test_scorecard` to see why a higher-return candidate can fail. If you use Review, Dot and two developer chats, follow the [five-minute relay setup](docs/REVIEW_DOT.md) for the prompts, delivery log and stopping rules.
+
 ## 2. Give it a name
 
 ```sh

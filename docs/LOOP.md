@@ -16,6 +16,8 @@ The rehearsal creates a temporary study. A [synthetic worker](../tests/demo_work
 
 Work in your own private copy. Follow [the quickstart](../START_HERE.md) to initialize the study once. Copy [plan.json](../templates/discovery/plan.json) to `study/work/plan.json` and edit that copy. The strategy and asset design files can still be blank. The plan supplies the scope for discovery.
 
+Choose [the required robustness checks](ROBUSTNESS.md) before starting. The guide includes a worked example using return and drawdown together. The CLI does not calculate statistics from market data.
+
 | Field | Required decision |
 | --- | --- |
 | `objective` | A specific question and the outcome that would matter. |
@@ -43,6 +45,8 @@ Starting a search takes a private copy of the plan, records its SHA-256 digest a
 ## 2. Choose who runs the queue
 
 ### Option A · One coordinator and three workers
+
+For a separate order relay, use [Review, Dot and two developer chats](REVIEW_DOT.md). In that arrangement Review alone issues the commands below.
 
 Follow the [four-role chat guide](CHAT_SETUP.md). The coordinator claims one task, passes only its permitted inputs to the named role, checks the output and submits it. A person can perform the same steps.
 
