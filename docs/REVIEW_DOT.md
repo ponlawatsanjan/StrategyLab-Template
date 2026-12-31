@@ -35,6 +35,8 @@ python -m lab loop submit TASK_ID study/work/result.json
 
 Claim only at `READY`. At `CLAIMED`, use `task` to retrieve the existing packet. Replace `TASK_ID` and the example path with the exact ID and checked result for that assignment. Never run the automatic program on a queue controlled by Review.
 
+Review can inspect `study/reports/loop.html` after each submission. For return-based evidence, follow the [dashboard handoff](ANALYSIS.md#5-use-the-reports-with-review-and-dot). Keep these reports private and withhold results from the independent reviewer until expectations have been recorded.
+
 ## 2. Give each conversation its instructions
 
 Open each prompt, copy the quoted text into the matching conversation and fill in the brackets privately. Set up Dot last. For the rehearsal, replace Dot's scheduling request with “Check only when I ask during this rehearsal. Leave scheduling off.” The template does not create chats, send messages or schedule checks.

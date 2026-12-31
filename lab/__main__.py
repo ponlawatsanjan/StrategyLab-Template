@@ -5,7 +5,7 @@ from pathlib import Path
 
 from . import __version__
 from . import loop
-from .files import check_stop, read_json
+from .files import check_stop, encode, read_json
 from .workspace import Workspace
 
 
@@ -47,6 +47,13 @@ def main():
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
     loop.add_commands(commands)
+    analyze = commands.add_parser("analyze", help="Measure and rank a development return panel")
+    analyze.add_argument("analysis", type=Path)
+    search = commands.add_parser("search", help="Screen development candidates in bounded batches")
+    search.add_argument("analysis", type=Path)
+    search.add_argument("--budget", required=True, type=Path)
+    search.add_argument("--provider", type=Path, help="Explicitly trust a local candidate generator")
+    search.add_argument("--steps", type=int, help="Maximum batches in this invocation")
     commands.add_parser("status", help="Show study progress")
     new = commands.add_parser("init", help="Create a blank, local study")
     new.add_argument("study_id")
@@ -61,6 +68,24 @@ def main():
     workspace = Workspace()
     if args.command == "loop":
         loop.dispatch(workspace, args)
+    elif args.command in ("analyze", "search"):
+        from .assessment import assess
+        from .reporting import publish
+        from .search import search as run_search
+        check_stop(workspace.study)
+        study_id = workspace.state()["study_id"]
+        config = read_json(args.analysis)
+        if args.command == "analyze":
+            result = assess(config, study_id)
+            saved = publish(workspace, "analysis", result)
+        else:
+            result, saved = run_search(workspace, config, read_json(args.budget),
+                                       args.provider, args.steps)
+        fields = {k: result[k] for k in ("status", "completed", "budget", "reason")}
+        fields["reports"] = saved.relative_to(workspace.study.parent).as_posix()
+        print(encode(fields).decode("ascii"), end="")
+        if result["status"] in ("BLOCKED", "EXPIRED"):
+            raise SystemExit(1)
     elif args.command == "init":
         workspace.initialize(args.study_id)
         report(workspace)

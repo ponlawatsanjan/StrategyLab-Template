@@ -2,7 +2,7 @@
 
 Before looking at results, decide what could disqualify a candidate. Record those checks in a copy of the [blank scorecard](../templates/validation/scorecard.md). Use [the 14 research questions](../templates/validation/coverage.md) to check for omissions.
 
-The template accepts different assets, sampling frequencies and strategy outputs. For example, a forecast can be tested for prediction error before any portfolio or fill model exists. Its return, drawdown and trading costs are unknown at that point. Your evaluator supplies the measurements. The controller checks the stage order, reviewer verdict and one numeric score. It cannot establish statistical validity on its own.
+For aligned net returns, [run the research commands](ANALYSIS.md) to calculate [performance measures](STATISTICS.md) and [panel diagnostics](ROBUSTNESS_ENGINE.md). For other outputs, supply a suitable evaluator. For example, a forecast can be tested for prediction error before any portfolio or fill model exists. Its return, drawdown and trading costs are unknown at that point. The discovery queue checks the stage order, reviewer verdict and one numeric score. It cannot establish statistical validity on its own.
 
 ## 1. Choose a minimum test plan
 

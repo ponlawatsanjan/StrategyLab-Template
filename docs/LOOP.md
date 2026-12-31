@@ -16,7 +16,7 @@ The rehearsal creates a temporary study. A [synthetic worker](../tests/demo_work
 
 Work in your own private copy. Follow [the quickstart](../START_HERE.md) to initialize the study once. Copy [plan.json](../templates/discovery/plan.json) to `study/work/plan.json` and edit that copy. The strategy and asset design files can still be blank. The plan supplies the scope for discovery.
 
-Choose [the required robustness checks](ROBUSTNESS.md) before starting. The guide includes a worked example using return and drawdown together. The CLI does not calculate statistics from market data.
+Choose [the required robustness checks](ROBUSTNESS.md) before starting. The guide includes a worked example using return and drawdown together. For aligned net returns, [run analysis and inspect the reports](ANALYSIS.md). The queue refreshes `study/reports/loop.html` after submissions, recoveries and completed worker invocations. Run `python -m lab loop report` to regenerate it.
 
 | Field | Required decision |
 | --- | --- |

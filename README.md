@@ -2,7 +2,7 @@
 
 Start a trading research project with **your own instruments, strategy and evidence standards**. Describe a study, test its assumptions, freeze a design before evaluation and leave a record another researcher can check.
 
-**[Start a study](START_HERE.md)** · [Robustness tests](docs/ROBUSTNESS.md) · [Five-minute Dot relay](docs/REVIEW_DOT.md) · [Discovery loop](docs/LOOP.md) · [Design reference](docs/DESIGN.md)
+**[Start a study](START_HERE.md)** · [Dashboard and automatic search](docs/ANALYSIS.md) · [Robustness tests](docs/ROBUSTNESS.md) · [Five-minute Dot relay](docs/REVIEW_DOT.md) · [Discovery loop](docs/LOOP.md) · [Design reference](docs/DESIGN.md)
 
 ## Start empty
 
@@ -20,11 +20,28 @@ The first command reports `UNCONFIGURED`. The second creates a local draft. The 
 
 The core runs offline using the Python standard library. There is no exchange client, built-in trading strategy or backtesting engine. No search, agent or schedule starts automatically.
 
+## Try the dashboard
+
+```sh
+python -B -m tests.demo_research
+```
+
+Open **`outputs/demo.html`**. The rehearsal compares four generated return paths, rejects the highest return for breaching a drawdown limit and selects a finalist after two batches. Filter by outcome, switch from growth to drawdown and inspect every rule. The demo leaves your private study untouched.
+
+| Goal | Tool |
+| --- | --- |
+| Calculate 22 performance and risk measures | [Statistics and definitions](docs/STATISTICS.md) |
+| Run walk-forward selection, Monte Carlo block resampling, stress tests and overfitting checks | [Panel diagnostics](docs/ROBUSTNESS_ENGINE.md) |
+| Compare candidates once or keep testing within a budget | [Analysis and automatic search](docs/ANALYSIS.md) |
+| Inspect rankings, progress, failures and evidence | [Offline dashboards, JSON and text reports](docs/ANALYSIS.md#4-inspect-evidence-or-stop-safely) |
+
+Use aligned net returns from your own evaluator or connect a trusted local candidate generator. The template leaves the asset, strategy, benchmark, thresholds and search budget to you.
+
 ## Find a strategy
 
 Already have a strategy? Continue to the [design guide](docs/DESIGN.md). If the strategy is still an open question, use the [discovery loop](docs/LOOP.md). You choose the universe, development inputs, benchmark, score, threshold and budget.
 
-**Choose what counts as robust before starting.** The [testing guide](docs/ROBUSTNESS.md) explains which measurements fit different studies, how to check uncertainty and selection bias, and how multiple requirements can determine one score. The [blank scorecard](templates/validation/scorecard.md) records the rules. Your evaluator supplies the measurements.
+**Choose what counts as robust before starting.** The [testing guide](docs/ROBUSTNESS.md) explains which measurements fit different studies, how to check uncertainty and selection bias, and how multiple requirements can determine one score. The [blank scorecard](templates/validation/scorecard.md) records the rules.
 
 ```mermaid
 flowchart TD

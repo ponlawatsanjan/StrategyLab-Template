@@ -1,0 +1,21 @@
+{
+  "objective": null,
+  "periods_per_year": null,
+  "risk_free": null,
+  "target": null,
+  "metric": null,
+  "direction": null,
+  "checks": [],
+  "benchmark": [],
+  "candidates": {},
+  "robustness": {
+    "train": null,
+    "test": null,
+    "gap": null,
+    "block": null,
+    "simulations": null,
+    "seed": null,
+    "partitions": null,
+    "cost_stress": null
+  }
+}

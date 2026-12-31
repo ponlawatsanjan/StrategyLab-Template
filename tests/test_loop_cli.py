@@ -115,6 +115,13 @@ class LoopCommandTests(unittest.TestCase):
         self.assertEqual((final["tasks_closed"], final["rejected"]), (12, 1))
         self.assertEqual(final["finalist"]["score"], 2)
         self.assertEqual(final["plan_sha256"], first["plan_sha256"])
+        dashboard = self.study / "reports" / "loop.html"
+        self.assertIn("FINALIST", dashboard.read_text(encoding="utf-8"))
+        path = self.root / self.loop("report")["reports"]
+        report = read_json(path / "report.json")
+        self.assertEqual([row["status"] for row in report["candidates"]], ["FINALIST", "FAIL"])
+        self.assertEqual(report["completed"], 2)
+        self.assertIn("required >= 2", (path / "report.txt").read_text(encoding="utf-8"))
         history = self.loop("history")
         self.assertEqual(history["plan"], self.plan)
         self.assertEqual([row["stage"] for row in history["history"]], list(STAGES) * 2)

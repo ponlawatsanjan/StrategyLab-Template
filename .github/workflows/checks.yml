@@ -28,5 +28,6 @@ jobs:
           python -B -m lab check
           python -B -m lab loop status
           python -B -m tests.demo_loop
+          python -B -m tests.demo_research
       - name: Run offline tests
         run: python -B -m unittest discover -v

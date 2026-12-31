@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@SCRIPT_HASH@'; style-src 'sha256-@STYLE_HASH@'; base-uri 'none'; form-action 'none'">
+<title>StrategyLab · Research overview</title>
+<style>
+:root{--ink:#15293d;--dim:#51677a;--line:#dce4eb;--blue:#234fcb;--paper:#fff;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f9;color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.045em;line-height:1.16}
+h2{font-size:20px;letter-spacing:-.028em;line-height:1.3}
+h3{font-size:15px;letter-spacing:-.01em}
+small,.muted,dt,footer{font-size:13px;color:var(--dim)}
+header{background:#11273c;color:white}
+.wrap{max-width:1390px;width:94%;margin:auto}
+header .wrap,.line,.brand,.controls,.toggle,.legend{display:flex;align-items:center;gap:12px}
+header .wrap,.line{justify-content:space-between;flex-wrap:wrap}
+header .wrap{padding:16px 0}
+.brand{font-weight:660;letter-spacing:-.04em;font-size:20px;line-height:1}
+header span{font:12px var(--mono);color:#c8d8ed}
+.intro{padding:30px 0 20px}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+#study{color:var(--blue);text-transform:none}
+#objective{max-width:85ch;margin-top:12px}
+#summary{color:var(--dim);margin-top:4px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;min-width:0;box-shadow:0 2px 4px #162d4d04}
+.overview,.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.overview>div{padding:19px 22px}
+.overview>div+div{border-left:1px solid var(--line)}
+.overview strong{display:block;letter-spacing:-.035em;font-size:clamp(21px,2vw,28px)}
+progress{display:block;margin:9px 0 6px;height:8px;width:100%;accent-color:var(--blue)}
+.layout{display:grid;grid-template-columns:minmax(325px, .85fr) minmax(0,1.55fr);gap:18px;align-items:start;margin-top:18px}
+.rail{min-width:0;display:grid;gap:18px}
+#diagnostics p{margin:7px 0 15px}
+#diagnostics .line{font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+#diagnostics details{margin-top:14px;border-top:none}
+#windows{max-height:290px;overflow:auto}
+#windows th{width:25%}
+#windows th,#windows td{font-size:12px}
+#windows caption{font-size:13px;font-weight:400;color:var(--dim);margin-top:10px}
+.results{overflow:hidden}
+.pad{padding:21px 22px}
+.badge{display:inline-block;padding:4px 9px;border-radius:5px;background:#eaf0fd;color:#214cb5;font:600 11px/1.45 var(--mono);letter-spacing:.045em;flex-shrink:0}
+.good{background:#daf5eb;color:#086147}
+.bad{background:#ffebe6;color:#a02f22}
+.wait{background:#fff2d9;color:#835009}
+button,input,select{font:inherit;color:inherit;border:1px solid #cbd7df;background:white;border-radius:7px;min-width:0}
+input,select{display:block;width:100%;font-size:14px;padding:8px}
+select,button{cursor:pointer}
+:focus-visible{outline:3px solid #1c53df;outline-offset:2px}
+.controls{margin-top:12px}
+#direction{display:block;margin-top:8px}
+label{display:block;flex:1;min-width:0;font-size:13px;color:var(--dim)}
+label input,label select{margin-top:4px;color:var(--ink)}
+#rows{max-height:620px;overflow:auto;padding:0 0 5px}
+.row{width:100%;border:0;border-radius:0;border-left:4px solid transparent;border-top:1px solid #e6edf4;text-align:left;display:grid;grid-template-columns:24px 1fr minmax(0,auto);align-items:center;gap:10px;padding:16px 18px}
+.row b{font-weight:625;display:block;line-height:1.4}
+.row small{display:block;margin-top:4px}
+.row:hover{background:#f5f8fc}
+.row[aria-pressed=true]{border-left-color:var(--blue);background:#ecf2ff}
+.row:focus-visible{outline-offset:-3px}
+.row .rank{color:var(--dim);font:13px var(--mono)}
+.row .value{text-align:right;max-width:128px}
+.row .value b{font-family:var(--mono);margin-bottom:5px}
+#detail>*+*{margin-top:20px}
+#identity{flex:1;min-width:150px}
+#reason,#evidence{white-space:pre-wrap}
+#reason{color:var(--dim);margin-top:8px;font-size:14px}
+.stats{gap:12px;border-top:1px solid var(--line);padding-top:15px}
+dd{font-size:19px;font-weight:620;letter-spacing:-.025em}
+.toggle{gap:2px;border:1px solid var(--line);padding:3px;border-radius:8px}
+.toggle button{border:none;font-size:13px;padding:6px 11px;border-radius:5px}
+.toggle [aria-pressed=true]{background:var(--ink);color:white}
+.legend{font-size:12px;color:var(--dim);gap:18px}
+.legend span:before{content:"";display:inline-block;vertical-align:middle;width:18px;margin-right:6px;border-top:3px solid var(--blue)}
+.legend span+span:before{border-top:2px dashed #778797}
+figure{margin-top:12px}
+figure svg{display:block;width:100%;font:12px var(--mono);overflow:visible}
+figcaption{font-size:12px;color:var(--dim);margin-top:6px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;table-layout:fixed}
+caption{text-align:left;font-weight:650;font-size:15px;margin-bottom:6px}
+td,th{padding:10px 8px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--dim);font-size:13px}
+th:first-child{width:34%}
+tr>:last-child{text-align:right;padding-right:0}
+details{border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:600}
+details dl{margin:8px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+details dl div{padding:9px 0;border-bottom:1px solid var(--line)}
+details dd{font-size:15px}
+#evidence{font:13px/1.6 var(--mono);margin-top:10px}
+footer{padding:20px 0 36px}
+footer code{font-size:12px}
+@media(max-width:930px){
+ .overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .overview>div{padding:14px 17px}
+ .overview>div:nth-child(3){border-left:0}
+ .overview>div:nth-child(n+3){border-top:1px solid var(--line)}
+ .layout{grid-template-columns:1fr}
+ .rail{display:contents}
+ #diagnostics{order:1}
+ #rows{max-height:310px}
+ .pad{padding:18px}
+}
+@media(max-width:550px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .intro{padding:21px 0 14px}
+ .pad,.overview>div{padding:14px}
+ .row{padding:13px 10px;gap:6px;grid-template-columns:18px 1fr minmax(0,auto)}
+ .badge{padding:4px 5px;font-size:10px;letter-spacing:0}
+ table,th{font-size:12px}
+ th:first-child{width:26%}
+ th:last-child{width:29%}
+ header span{font-size:11px}
+}
+@media print{
+ body{background:white}
+ .controls,.toggle{display:none}
+ .layout{display:block}
+ #rows{max-height:none}
+ .row,figure,tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="#71e6bd" d="M1 17h6v10H1zm10-9h6v19h-6zM21 1h6v26h-6z"/></svg> StrategyLab</div>
+<span id="time"></span>
+</div></header>
+<main class="wrap">
+<noscript>Enable local JavaScript to explore this snapshot or open the accompanying report.</noscript>
+<section class="intro">
+<div class="eyebrow" id="study"></div>
+<div class="line"><h1>Research overview</h1><div id="status"></div></div>
+<p id="objective"></p><p id="summary"></p>
+</section>
+<section class="overview panel" id="overview" aria-label="Study progress and diagnostics"></section>
+<div class="layout">
+<div class="rail">
+<section class="panel results" aria-label="Candidate rankings">
+<div class="pad">
+<div class="line"><h2>Candidates</h2><small id="count" role="status"></small></div>
+<div class="controls"><label>Find a candidate<input id="search" type="search" placeholder="Name or ID" autocomplete="off"></label></div>
+<div class="controls">
+<label>Outcome<select id="filter"><option value="">All outcomes</option></select></label>
+<label>Rank by<select id="sort"><option value="score">Score</option></select></label>
+</div>
+<small id="direction"></small>
+</div>
+<div id="rows"></div>
+</section>
+<section class="panel pad" id="diagnostics" aria-label="Panel checks" hidden></section>
+</div>
+<section class="panel pad" id="detail" aria-label="Candidate detail"></section>
+</div>
+<footer>
+<p>Offline snapshot · Development results require separate validation. Sort order only changes this view.</p>
+<p>Source SHA-256 <code id="source"></code></p>
+</footer>
+</main>
+<script type="application/json" id="report">@REPORT@</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const report = JSON.parse($("report").textContent);
+const entries = report.candidates;
+const finite = Number.isFinite;
+const percent = new Intl.NumberFormat("en-US", {style:"percent", maximumFractionDigits:2});
+const number = new Intl.NumberFormat("en-US", {maximumFractionDigits:4});
+const pct = x => finite(x) ? percent.format(x) : "—";
+const fmt = x => finite(x) ? number.format(x) : "—";
+const rates = new Set(["total_return","annualized_return","benchmark_return","excess_return",
+  "mean_return","positive_fraction","best_return","worst_return","volatility","tracking_error",
+  "downside_deviation","var_95","expected_shortfall_95","max_drawdown","excess_p05","excess_p50",
+  "excess_p95","drawdown_p50","drawdown_p95","stressed_return","cost_drag","return_vs_panel_median",
+  "pbo","walk_forward_excess","walk_forward_drawdown"]);
+const display = (key, x) => rates.has(key) ? pct(x) : fmt(x);
+const label = key => key.replaceAll("_"," ").replace(/^./, letter => letter.toUpperCase());
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = String(text);
+  if (className) node.className = className;
+  return node;
+}
+
+function badge(value) {
+  const style = ["PASS","FINALIST","COMPLETE"].includes(value) ? "good" :
+    ["FAIL","BLOCKED","EXPIRED"].includes(value) ? "bad" :
+    ["UNAVAILABLE","RETRY","PENDING","STOPPED"].includes(value) ? "wait" : "";
+  return el("span", value, "badge "+style);
+}
+
+function overview() {
+  $("study").textContent = report.study_id;
+  $("time").textContent = "Snapshot · " + report.generated_utc;
+  $("status").append(badge(report.status));
+  $("objective").textContent = report.objective;
+  $("summary").textContent = report.reason;
+  $("source").textContent = report.source_sha256 || "Unavailable";
+  function card(title,value,note) {
+    const box = el("div");
+    box.append(el("p",title,"muted"), el("strong",value), note);
+    $("overview").append(box);
+  }
+  const progress = el("progress");
+  progress.max = Math.max(1,report.budget);
+  progress.value = report.completed;
+  progress.setAttribute("aria-label","Completed candidates");
+  card("Candidates completed", report.completed+" / "+report.budget, progress);
+  const passed = entries.filter(c => ["PASS","FINALIST"].includes(c.status)).length;
+  const failed = entries.filter(c => ["FAIL","BLOCKED"].includes(c.status)).length;
+  card("Passed", passed, el("small", failed+" failed or blocked"));
+  const wf = report.robustness?.walk_forward;
+  const pbo = report.robustness?.pbo?.probability;
+  if (wf) {
+    card("Walk-forward return", pct(wf.total_return),
+         el("small",wf.windows.length+" windows · "+pct(wf.benchmark_return)+" baseline"));
+    card("Backtest overfitting", pct(pbo),
+         el("small", finite(pbo) ? "Estimated probability (PBO)" : "Estimate unavailable"));
+  } else {
+    card("Scoring metric", label(report.metric), el("small",label(report.direction)));
+    card("Awaiting a verdict", entries.length-passed-failed, el("small","Pending or retrying"));
+  }
+}
+
+function stat(list,key,value) {
+  const item = el("div");
+  item.append(el("dt",label(key)),el("dd",display(key,value)));
+  list.append(item);
+}
+
+function diagnostics(data) {
+  if (!data?.walk_forward) return;
+  const {walk_forward:wf,pbo,sensitivity}=data;
+  const panel=$("diagnostics");
+  panel.hidden=false;
+  panel.append(el("h2","Panel checks"),
+    el("p","Across all candidates, regardless of the current filter.","muted"));
+  function line(title,value) {
+    const row=el("div",null,"line");
+    row.append(el("span",title),el("b",value));
+    panel.append(row);
+  }
+  line("Walk-forward excess",pct(wf.excess_return));
+  line("Walk-forward drawdown",pct(wf.max_drawdown));
+  if (sensitivity) {
+    line("Median return",pct(sensitivity.median_return));
+    line("Return range",pct(sensitivity.min_return)+" to "+pct(sensitivity.max_return));
+    line("Above benchmark",pct(sensitivity.fraction_above_benchmark));
+  }
+  if (pbo?.splits) {
+    line("Below median on retest",pbo.below_median+" / "+pbo.splits+" splits");
+    if (pbo.flat_test) panel.append(el("small",pbo.flat_test+" test splits had identical returns."));
+  }
+  if (!wf.windows.length) return;
+  const details=el("details"), container=el("div");
+  container.id="windows";
+  details.append(el("summary","Walk-forward windows"),container);
+  details.ontoggle=()=>{
+    if (!details.open || container.childElementCount) return;
+    const table=el("table"), heading=el("tr");
+    table.append(el("caption","Test periods are numbered from 1. Each selection uses earlier observations."));
+    for (const title of ["Periods","Selected","Return","Baseline"]) heading.append(el("th",title));
+    table.append(heading);
+    for (const w of wf.windows) {
+      const row=el("tr");
+      row.append(el("td",(w.test_start+1)+"–"+w.test_end),el("td",w.selected),
+        el("td",pct(w.test_return)),el("td",pct(w.benchmark_return)));
+      table.append(row);
+    }
+    container.append(table);
+  };
+  panel.append(details);
+}
+
+function svgNode(tag, attrs) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for (const [name,value] of Object.entries(attrs)) node.setAttribute(name,value);
+  return node;
+}
+
+function curve(returns, risk) {
+  let capital=1, high=1;
+  const path=[0];
+  for (const r of returns) {
+    capital *= 1+r;
+    high = Math.max(high,capital);
+    path.push(risk ? capital/high-1 : capital-1);
+  }
+  return path;
+}
+
+let drawdown = false;
+function plot(candidate) {
+  const panel = el("div");
+  const row = el("div",null,"line"), legend = el("div",null,"legend");
+  legend.append(el("span","Candidate"));
+  const matched = report.benchmark.length===candidate.returns.length;
+  if (matched) legend.append(el("span","Benchmark"));
+  const toggle = el("div",null,"toggle"), fig=el("figure");
+  row.append(legend,toggle);
+  panel.append(row,fig);
+  const buttons = ["Growth","Drawdown"].map((text,i) => {
+    const button=el("button",text);
+    button.onclick=()=>{drawdown=Boolean(i); redraw()};
+    toggle.append(button);
+    return button;
+  });
+  function redraw() {
+    buttons.forEach((b,i)=>b.setAttribute("aria-pressed", String(Boolean(i)===drawdown)));
+    const main=curve(candidate.returns,drawdown);
+    const base=matched ? curve(report.benchmark,drawdown) : [];
+    let lo=0, hi=0;
+    for (const series of [main,base]) {
+      for (const v of series) { lo=Math.min(lo,v); hi=Math.max(hi,v); }
+    }
+    if (!finite(hi-lo)) {
+      fig.replaceChildren(el("p","Series exceeds chart range."));
+      return;
+    }
+    if (lo===hi) { lo=-0.01; hi=0.01; }
+    const n=main.length-1;
+    const svg=svgNode("svg",{viewBox:"0 0 570 204",role:"img"});
+    const note = (drawdown ? "Decline from running peak" : "Compounded return")+" over "+n+
+      " periods. Candidate ends at "+pct(main[n])+(matched ? ", benchmark at "+pct(base[n]) : "")+".";
+    svg.setAttribute("aria-label",note);
+    const x=i=>72+484*(i/n), y=v=>12+155*((hi-v)/(hi-lo));
+    function tick(value,xx,yy,anchor) {
+      const text=svgNode("text",{x:xx,y:yy,"text-anchor":anchor,fill:"#536779"});
+      text.textContent=value;
+      svg.append(text);
+    }
+    for (let i=0;i<=4;i++) {
+      const value=lo+(hi-lo)*(i/4);
+      svg.append(svgNode("line",{x1:x(0),x2:x(n),y1:y(value),y2:y(value),stroke:"#e1e9f0"}));
+      tick(pct(value),64,y(value)+4,"end");
+      const index=Math.round(n*i/4);
+      if (n>=4 || i===0 || i===4) tick(index,x(index),191,i===4?"end":"middle");
+    }
+    function line(series,color,dash,width) {
+      const points=series.map((v,i)=>x(i).toFixed(2)+","+y(v).toFixed(2)).join(" ");
+      svg.append(svgNode("polyline",{points,fill:"none",stroke:color,
+        "stroke-width":width,"stroke-dasharray":dash,"stroke-linejoin":"round"}));
+    }
+    if (matched) line(base,"#778797","5 5",2);
+    line(main,"#234fcb","none",3);
+    fig.replaceChildren(svg,el("figcaption",note));
+  }
+  redraw();
+  return panel;
+}
+
+function checks(items) {
+  const table=el("table"), heading=el("tr");
+  table.append(el("caption","Decision checks"));
+  for (const name of ["Metric","Rule","Observed","Result"]) heading.append(el("th",name));
+  table.append(heading);
+  for (const check of items) {
+    const tr=el("tr");
+    // Keep exact decimals for decisions that depend on a narrow boundary.
+    tr.append(el("td",label(check.metric)),el("td",check.op+" "+check.limit),
+              el("td",check.value ?? "—"));
+    const td=el("td");
+    td.append(badge(check.status));
+    tr.append(td);
+    table.append(tr);
+  }
+  return table;
+}
+
+function inspect(c) {
+  const detail=$("detail");
+  detail.replaceChildren();
+  if (!c) {
+    detail.append(el("h2",entries.length ? "No matching candidates" : "Awaiting the first candidate"),
+      el("p",entries.length ? "Clear the search or change the outcome filter." :
+        "Candidate details appear after the next report update.","muted"));
+    return;
+  }
+  const heading=el("div",null,"line"), title=el("div"), intro=el("div");
+  title.id="identity";
+  title.append(el("div",c.id===c.name ? "Selected candidate" : c.id,"eyebrow"),el("h2",c.name || "Candidate"));
+  heading.append(title,badge(c.status));
+  const reason=el("p",c.reason);
+  reason.id="reason";
+  reason.setAttribute("role","status");
+  intro.append(heading,reason);
+  detail.append(intro);
+  const keys=Object.keys(c.metrics);
+  const stats=el("dl",null,"stats");
+  stat(stats,"score",c.score);
+  if (keys.length) {
+    for (const key of ["total_return","max_drawdown","sharpe"]) stat(stats,key,c.metrics[key]);
+  }
+  detail.append(stats);
+  if (c.returns.length) detail.append(plot(c));
+  if (c.checks.length) {
+    detail.append(checks(c.checks),
+      el("small","Rule and observed values use raw units. A return of 0.01 means 1%."));
+  }
+  if (keys.length) {
+    const metrics=el("details"), list=el("dl");
+    for (const key of keys.sort()) stat(list,key,c.metrics[key]);
+    metrics.append(el("summary","All measurements · "+keys.length),list,
+      el("small","A dash means the value is unavailable. Metrics without a % sign use raw units."));
+    detail.append(metrics);
+  }
+  if (c.evidence) {
+    const box=el("details"), evidence=el("p",c.evidence);
+    evidence.id="evidence";
+    box.append(el("summary","Evidence"),evidence);
+    detail.append(box);
+  }
+}
+
+let selected=entries.find(entry=>entry.status==="FINALIST");
+function refresh() {
+  const key=$("sort").value, status=$("filter").value;
+  const needle=$("search").value.trim().toLowerCase();
+  const lower = key==="score" ? report.direction==="minimize" :
+    ["max_drawdown","volatility","drawdown_p95"].includes(key);
+  const value=c=>key==="score" ? c.score : c.metrics[key];
+  const ranked=entries.filter(c=>(!status || c.status===status) &&
+       (c.id+" "+c.name).toLowerCase().includes(needle));
+  ranked.sort((a,b)=>{
+    const av=value(a), bv=value(b);
+    if (!finite(av) || !finite(bv)) return Number(finite(bv))-Number(finite(av));
+    return lower ? av-bv : bv-av;
+  });
+  const rows=$("rows");
+  rows.replaceChildren();
+  $("count").textContent=ranked.length+" of "+entries.length;
+  if (!ranked.includes(selected)) selected=ranked[0];
+  ranked.forEach((c,i)=>{
+    const button=el("button",null,"row");
+    const name=el("span"), result=el("span",null,"value");
+    name.append(el("b",c.name || c.id));
+    if (c.name && c.id!==c.name) name.append(el("small",c.id));
+    result.append(el("b",display(key,value(c))),badge(c.status));
+    button.append(el("span",i+1,"rank"),name,result);
+    button.setAttribute("aria-pressed",String(c===selected));
+    button.onclick=()=>{
+      rows.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed","false");
+      selected=c;
+      button.setAttribute("aria-pressed","true");
+      inspect(c);
+    };
+    rows.append(button);
+  });
+  const metric=key==="score" ? report.metric : key;
+  $("direction").textContent=label(metric)+" · "+(lower ? "lowest first" : "highest first");
+  rows.scrollTop=0;
+  inspect(selected);
+}
+
+overview();
+diagnostics(report.robustness);
+for (const outcome of new Set(entries.map(c=>c.status))) $("filter").add(new Option(outcome,outcome));
+for (const key of ["total_return","excess_return","sharpe","sortino","calmar","max_drawdown",
+                   "volatility","drawdown_p95","stressed_return","excess_p05"]) {
+  if (entries.some(c=>finite(c.metrics[key]))) $("sort").add(new Option(label(key),key));
+}
+$("search").oninput=refresh;
+$("filter").onchange=refresh;
+$("sort").onchange=()=>{selected=null; refresh()};
+refresh();
+</script>
+</body>
+</html>

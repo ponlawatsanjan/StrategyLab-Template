@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from tests.samples import portfolio
+from tests.demo_research import example
 
 
 class CommandTests(unittest.TestCase):
@@ -48,6 +49,26 @@ class CommandTests(unittest.TestCase):
         self.assertIn("strategy.json", self.cli("freeze", blocked=True))
         self.assertEqual((self.study / "STATE.json").read_bytes(), original)
         self.assertEqual(list((self.study / "snapshots").iterdir()), [])
+
+    def test_analysis_and_continuous_search_keep_design_empty(self):
+        self.cli("init", "demo")
+        paths = list((self.study / "design").glob("*.json")) + [self.study / "STATE.json"]
+        before = [path.read_bytes() for path in paths]
+        config, budget = example()
+        for name, content in (("analysis", config), ("budget", budget)):
+            (self.study / f"{name}.json").write_text(json.dumps(content), encoding="utf-8")
+        result = json.loads(self.cli("analyze", "study/analysis.json"))
+        self.assertEqual(result["status"], "COMPLETE")
+        bundle = self.root / result["reports"]
+        self.assertEqual({p.name for p in bundle.iterdir()},
+                         {"dashboard.html", "report.txt", "report.json"})
+        self.assertTrue((self.study / "reports" / "analysis.html").exists())
+        args = ("search", "study/analysis.json", "--budget", "study/budget.json")
+        self.assertEqual(json.loads(self.cli(*args, "--steps", "1"))["status"], "READY")
+        self.assertEqual(json.loads(self.cli(*args))["status"], "FINALIST")
+        self.assertIn("FINALIST", self.cli(*args, blocked=True))
+        self.assertEqual(before, [p.read_bytes() for p in paths])
+        self.assertEqual(json.loads(self.cli("loop", "status"))["status"], "NOT_STARTED")
 
     def test_snapshot_and_run_survive_new_revision(self):
         templates = self.root / "templates" / "design"

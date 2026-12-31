@@ -3,6 +3,7 @@
 from contextlib import contextmanager
 import os
 from pathlib import Path
+import sys
 import uuid
 
 from . import discovery as flow
@@ -141,6 +142,7 @@ def add_commands(commands):
     start.add_argument("plan", type=Path)
     actions.add_parser("status", help="Inspect progress without claiming work")
     actions.add_parser("history", help="Read the plan and closed task results")
+    actions.add_parser("report", help="Save a private dashboard and discovery report")
     actions.add_parser("claim", help="Reserve one task and print its worker packet")
     actions.add_parser("task", help="Display the pending packet without issuing another task")
     submit = actions.add_parser("submit", help="Record a result for the pending task")
@@ -156,6 +158,11 @@ def add_commands(commands):
 
 def dispatch(workspace, args):
     queue = Loop(workspace)
+    if args.action == "report":
+        from .reporting import publish, queue_report
+        saved = publish(workspace, "loop", queue_report(queue))
+        print(encode({"reports": saved.relative_to(workspace.study.parent).as_posix()}).decode("ascii"))
+        return
     actions = {
         "start": lambda: queue.start(read_json(args.plan)),
         "status": queue.status,
@@ -166,4 +173,12 @@ def dispatch(workspace, args):
         "recover": lambda: queue.submit(args.task_id, recovery=args.reason),
         "run": lambda: queue.run(args.worker, args.steps),
     }
-    print(encode(actions[args.action]()).decode("ascii"), end="")
+    result = actions[args.action]()
+    print(encode(result).decode("ascii"), end="")
+    if args.action in ("submit", "recover", "run") and not queue.stopped():
+        # A filesystem error in a derived view must never suggest retrying a committed task.
+        try:
+            from .reporting import publish, queue_report
+            publish(workspace, "loop", queue_report(queue))
+        except (OSError, ValueError, RuntimeError) as exc:
+            print(f"Queue saved. Run lab loop report to refresh the dashboard. {exc}", file=sys.stderr)
